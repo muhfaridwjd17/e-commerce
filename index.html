@@ -717,8 +717,53 @@ main.adm{max-width:1340px}
 .oc-d{display:inline-flex;align-items:center;gap:6px;color:var(--mu);font-size:.85rem}
 .oc-r{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .oc .pay-cp{border-color:var(--pr);color:var(--pr);background:transparent}.oc .pay-cp:hover{background:var(--bt);border-color:var(--bt);color:#fff}
-.oc.big{display:grid;justify-items:center;text-align:center;gap:8px;padding:24px;border-radius:26px;margin:16px auto;max-width:580px}
-.oc.big .oc-id{font-size:clamp(1.5rem,5vw,2.1rem)}.oc.big p{margin:2px 0 0;color:var(--mu);font-size:.92rem;max-width:46ch}
+/* Kartu kode pesanan (halaman sukses) */
+.oc.big{display:block;max-width:600px;width:100%;margin:18px auto;padding:0;border-radius:26px;overflow:hidden;text-align:center}
+.oc.big .ocb-top{display:flex;flex-direction:column;align-items:center;gap:10px;padding:26px 22px 22px}
+.oc.big .ocb-top small{font-size:.74rem;letter-spacing:.16em}
+.oc.big .oc-id{font-size:clamp(1.55rem,6vw,2.3rem);padding:10px 20px;border-radius:14px;background:color-mix(in srgb,var(--bg) 55%,transparent);border:1px dashed color-mix(in srgb,var(--ac) 70%,var(--bd));word-break:break-all}
+.oc.big .ocb-meta{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px 14px}
+.oc.big .ocb-meta .oc-d{font-size:.88rem}
+.oc.big .pay-cp{min-width:170px}
+.oc.big .ocb-info{display:grid;gap:0;border-top:1px solid color-mix(in srgb,var(--ac) 40%,var(--bd));text-align:left;background:color-mix(in srgb,var(--bg) 35%,transparent)}
+.oc.big .ocb-info p{display:grid;grid-template-columns:34px 1fr;gap:12px;align-items:start;margin:0;padding:15px 22px;max-width:none;font-size:.92rem;line-height:1.55;color:var(--tx)}
+.oc.big .ocb-info p+p{border-top:1px solid color-mix(in srgb,var(--ac) 25%,var(--bd))}
+.oc.big .ocb-info .ico{display:grid;place-items:center;width:34px;height:34px;border-radius:10px;background:color-mix(in srgb,var(--ac) 28%,transparent);color:var(--pr)}
+.oc.big .ocb-info .ico .i{width:18px;height:18px}
+.oc.big .ocb-info b{color:var(--pr)}
+.oc.big .ocb-info .inl{display:inline-block;vertical-align:-3px;width:17px;height:17px;margin:0 2px}
+@media(max-width:480px){.oc.big .ocb-info p{padding:13px 16px}.oc.big .ocb-top{padding:22px 16px 18px}}
+
+/* Dialog konfirmasi di dalam web (pengganti confirm bawaan browser) */
+.cfm{position:fixed;inset:0;z-index:200;display:grid;place-items:center;padding:16px;background:#14100ACC;backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px);animation:cfmF .18s ease-out}
+.cfm[hidden]{display:none}
+.cfm-b{width:min(440px,100%);max-height:calc(100dvh - 32px);overflow:auto;border-radius:24px;background:var(--cd);color:var(--tx);border:1px solid color-mix(in srgb,var(--ac) 55%,var(--bd));box-shadow:0 30px 70px -20px #000C,0 0 0 1px #0002;animation:cfmU .22s cubic-bezier(.2,.9,.3,1.2)}
+.cfm-h{display:flex;flex-direction:column;align-items:center;gap:12px;padding:26px 24px 8px;text-align:center}
+.cfm-i{display:grid;place-items:center;width:58px;height:58px;border-radius:50%;background:linear-gradient(135deg,#E8BC55,#C98A2B);color:#1F1810;box-shadow:0 10px 24px -10px #C98A2B}
+.cfm-i .i{width:28px;height:28px}
+.cfm.dg .cfm-i{background:linear-gradient(135deg,#EF6A5B,#B42318);color:#fff;box-shadow:0 10px 24px -10px #B42318}
+.cfm-t{margin:0;font:700 1.45rem/1.25 var(--hf)}
+.cfm-m{margin:0;color:var(--mu);font-size:.93rem;line-height:1.55}
+.cfm-r{margin:14px 24px 0;border-radius:16px;border:1px solid var(--bd);background:color-mix(in srgb,var(--ac) 10%,var(--bg));overflow:hidden}
+.cfm-r div{display:flex;justify-content:space-between;align-items:baseline;gap:14px;padding:11px 16px;font-size:.9rem}
+.cfm-r div+div{border-top:1px solid var(--bd)}
+.cfm-r span{color:var(--mu)}
+.cfm-r b{text-align:right;word-break:break-word}
+.cfm-r .k-tot b{font-size:1.25rem;color:var(--pr)}
+.cfm-r .k-cd b{font-family:var(--mo);letter-spacing:.03em}
+.cfm-n{display:flex;gap:10px;align-items:flex-start;margin:14px 24px 0;padding:12px 14px;border-radius:14px;background:color-mix(in srgb,var(--ac) 18%,transparent);font-size:.86rem;line-height:1.5}
+.cfm-n .i{flex:none;width:18px;height:18px;margin-top:1px;color:var(--pr)}
+.cfm-a{display:grid;grid-template-columns:1fr 1.3fr;gap:10px;padding:22px 24px 24px}
+.cfm-a button{display:flex;align-items:center;justify-content:center;text-align:center;width:100%;min-height:50px;border-radius:99px;font:800 .95rem var(--bf);cursor:pointer;transition:transform .15s,filter .2s}
+.cfm-a button:active{transform:scale(.97)}
+.cfm-a .no{background:transparent;color:var(--tx);border:1.5px solid var(--bd)}
+.cfm-a .no:hover{background:color-mix(in srgb,var(--ac) 14%,transparent)}
+.cfm-a .ok{border:0;background:linear-gradient(135deg,#E8BC55,#C98A2B);color:#1F1810}
+.cfm-a .ok:hover{filter:brightness(1.07)}
+.cfm.dg .cfm-a .ok{background:linear-gradient(135deg,#EF6A5B,#B42318);color:#fff}
+.cfm-a button:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+@keyframes cfmF{from{opacity:0}}@keyframes cfmU{from{opacity:0;transform:translateY(14px) scale(.96)}}
+@media(max-width:420px){.cfm-a{grid-template-columns:1fr}.cfm-a .ok{order:-1}}
 .pb{display:inline-flex;align-items:center;gap:6px;font-size:.8rem;font-weight:700;padding:5px 12px;border-radius:99px;background:var(--bg);border:1px solid var(--bd);color:var(--mu)}
 .pb.g{background:#DCFCE7;border-color:#BBF7D0;color:#166534}.pb.w{background:#FEF3C7;border-color:#FDE68A;color:#92400E}.pb.x{background:#FEE2E2;border-color:#FECACA;color:#991B1B}
 .ok-h{display:grid;justify-items:center;gap:10px;margin-top:10px}.ok-h h1{font:700 clamp(1.8rem,5vw,2.4rem) var(--hf);margin:0;text-align:center}
@@ -737,6 +782,24 @@ main.adm{max-width:1340px}
 <footer><b>Nusa Rasa</b> · Cita rasa Nusantara, langsung dari dapur pengrajin<nav class="fl"><a href="#/tentang"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19c0-8 5-13 14-14 0 9-5 14-13 14"/><path d="M5 19c3-5 6-8 10-10"/></svg>Tentang kami</a><a href="#/help"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.4-1 .9-1 1.7"/><path d="M12 17.2v.1"/></svg>Bantuan</a><a href="#/orders"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 8l-9-5-9 5 9 5 9-5z"/><path d="M3 8v8l9 5 9-5V8"/><path d="M12 13v8"/></svg>Lacak pesanan</a><a id="fwa" target="_blank" rel="noopener" href="https://wa.me/6281356646994"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a8.5 8.5 0 0 1-12.6 7.4L3 21l1.7-5.2A8.5 8.5 0 1 1 21 12z"/></svg>WhatsApp</a><a href="#/admin" class="ft-adm"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Masuk admin</a></nav>Gratis ongkir min. Rp 150.000 · Retur 3 hari</footer>
 <div id="toast" role="status" aria-live="polite" hidden></div>
 <dialog id="dlg" class="adm"></dialog>
+<script>
+/* Dialog konfirmasi di dalam halaman: ask({t,m,rows,note,ok,no,danger,icon}) -> Promise<boolean> */
+window.ask=function(o){o=o||{};return new Promise(function(res){
+var E=function(x){return String(x==null?'':x).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})};
+var ICO={q:'<path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.4-1 .9-1 1.7"/><path d="M12 17.2v.1"/><circle cx="12" cy="12" r="9"/>',w:'<path d="M12 3l10 18H2z"/><path d="M12 10v5"/><path d="M12 18v.1"/>',c:'<circle cx="12" cy="12" r="9"/><path d="M8 12.5l3 3 5-6"/>',t:'<path d="M4 7h16"/><path d="M9 7V4h6v3"/><path d="M6 7l1 13h10l1-13"/>'};
+var ic=function(k){return'<svg class="i" viewBox="0 0 24 24" aria-hidden="true">'+ICO[k]+'</svg>'};
+var prev=document.activeElement,d=document.createElement('div');
+d.className='cfm'+(o.danger?' dg':'');
+var rows=(o.rows||[]).map(function(r){return'<div class="'+(r[2]||'')+'"><span>'+E(r[0])+'</span><b>'+E(r[1])+'</b></div>'}).join('');
+d.innerHTML='<div class="cfm-b" role="alertdialog" aria-modal="true" aria-labelledby="cfmt"><div class="cfm-h"><span class="cfm-i">'+ic(o.icon||(o.danger?'t':'q'))+'</span><h2 class="cfm-t" id="cfmt">'+E(o.t||'Konfirmasi')+'</h2>'+(o.m?'<p class="cfm-m">'+E(o.m)+'</p>':'')+'</div>'+(rows?'<div class="cfm-r">'+rows+'</div>':'')+(o.note?'<div class="cfm-n">'+ic('w').replace('<svg class="i"','<svg class="i"')+'<span>'+E(o.note)+'</span></div>':'')+'<div class="cfm-a"><button type="button" class="no">'+E(o.no||'Batal')+'</button><button type="button" class="ok">'+E(o.ok||'Ya, lanjutkan')+'</button></div></div>';
+var done=function(v){document.removeEventListener('keydown',kd,true);d.remove();document.documentElement.style.overflow=ov;try{prev&&prev.focus&&prev.focus()}catch(e){}res(v)};
+var kd=function(e){if(e.key==='Escape'){e.preventDefault();e.stopPropagation();done(false)}else if(e.key==='Tab'){var b=d.querySelectorAll('button'),f=b[0],l=b[b.length-1];if(e.shiftKey&&document.activeElement===f){e.preventDefault();l.focus()}else if(!e.shiftKey&&document.activeElement===l){e.preventDefault();f.focus()}}};
+var ov=document.documentElement.style.overflow;document.documentElement.style.overflow='hidden';
+d.addEventListener('click',function(e){if(e.target===d)done(false);else if(e.target.closest('.no'))done(false);else if(e.target.closest('.ok'))done(true)});
+document.addEventListener('keydown',kd,true);document.body.appendChild(d);
+d.querySelector(o.danger?'.no':'.ok').focus();
+})};
+</script>
 <script>
 (function(){
 const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -846,10 +909,10 @@ if(x==='cp'){try{await navigator.clipboard.writeText(t.dataset.v);toast('Disalin
 if(x==='fill'){$('#lu').value=t.dataset.u;$('#lp').value=t.dataset.p;$('#lp').focus();return}
 if(x==='per'){rper=t.dataset.p;draw();return}
 if(x==='csv')return csv();
-if(x==='pay'){const o=D.pesanan.find(z=>z.id===t.dataset.o);if(!confirm('Konfirmasi pembayaran '+o.id+' sebesar '+rp(o.total)+'?\n\nPastikan uang sudah masuk dan kode atau nama pengirim cocok.'))return;t.disabled=true;const r=await call('confirm_pay',{id:o.id});toast(r.ok?'Pembayaran dikonfirmasi, pesanan pindah ke Dikemas ✓':r.msg,!r.ok);if(r.ok)await refresh(true);else t.disabled=false;return}
-if(x==='qs'){const o=D.pesanan.find(z=>z.id===t.dataset.o);if(unpaid(o)&&/^(Dikemas|Dikirim|Selesai)$/.test(t.dataset.s)&&!confirm('Pembayaran pesanan ini belum dikonfirmasi. Tetap ubah status?'))return;t.disabled=true;const r=await call('order_status',{id:o.id,status:t.dataset.s,resi:o.resi||''});toast(r.ok?'Status diperbarui ✓':r.msg,!r.ok);if(r.ok)await refresh(true);else t.disabled=false;return}
+if(x==='pay'){const o=D.pesanan.find(z=>z.id===t.dataset.o);if(!await ask({t:'Konfirmasi pembayaran?',m:'Pesanan akan dipindahkan ke tahap Dikemas.',icon:'c',rows:[['Kode pesanan',o.id,'k-cd'],['Pelanggan',o.nama],['Total bayar',rp(o.total),'k-tot']],note:'Pastikan uang sudah masuk dan kode atau nama pengirim cocok.',ok:'Ya, sudah dibayar',no:'Belum'}))return;t.disabled=true;const r=await call('confirm_pay',{id:o.id});toast(r.ok?'Pembayaran dikonfirmasi, pesanan pindah ke Dikemas ✓':r.msg,!r.ok);if(r.ok)await refresh(true);else t.disabled=false;return}
+if(x==='qs'){const o=D.pesanan.find(z=>z.id===t.dataset.o);if(unpaid(o)&&/^(Dikemas|Dikirim|Selesai)$/.test(t.dataset.s)&&!await ask({t:'Pembayaran belum dikonfirmasi',m:'Pesanan ini belum ditandai lunas. Tetap ubah statusnya?',icon:'w',ok:'Ya, tetap ubah',no:'Kembali'}))return;t.disabled=true;const r=await call('order_status',{id:o.id,status:t.dataset.s,resi:o.resi||''});toast(r.ok?'Status diperbarui ✓':r.msg,!r.ok);if(r.ok)await refresh(true);else t.disabled=false;return}
 if(x==='okadd'){okRead();let n=OK.k.length+1;while(OK.k.some(c=>c.id==='KURIR'+n))n++;OK.k.push({id:'KURIR'+n,n:'Kurir baru',eta:'2–3 hari',fr:true,r:ZA.map(()=>null),_new:true});$('#tb').innerHTML=vOng();okSim();return}
-if(x==='okdel'){okRead();if(OK.k.length<2)return toast('Minimal harus ada satu kurir.',1);const i=+t.closest('.ad-kc').dataset.i;if(!confirm('Hapus kurir '+OK.k[i].n+'? Pesanan lama tetap tersimpan.'))return;OK.k.splice(i,1);$('#tb').innerHTML=vOng();okSim();return}
+if(x==='okdel'){okRead();if(OK.k.length<2)return toast('Minimal harus ada satu kurir.',1);const i=+t.closest('.ad-kc').dataset.i;if(!await ask({t:'Hapus kurir?',m:'Kurir "'+OK.k[i].n+'" akan dihapus. Pesanan lama tetap tersimpan.',danger:1,ok:'Ya, hapus'}))return;OK.k.splice(i,1);$('#tb').innerHTML=vOng();okSim();return}
 if(x==='oksave'){okRead();if(OK.free<0||isNaN(OK.free))return toast('Batas gratis ongkir tidak valid.',1);for(const c of OK.k){if(!c.r.some(r=>r))return toast('Kurir '+c.n+' harus melayani minimal satu wilayah.',1);if(c.r.some(r=>r&&(isNaN(r[0])||isNaN(r[1]))))return toast('Lengkapi tarif untuk kurir '+c.n+'.','e')}
 t.disabled=true;const r=await call('save_kirim',{k:{free:OK.free,k:OK.k.map(c=>({id:c.id,n:c.n,eta:c.eta,fr:c.fr,r:c.r}))}});t.disabled=false;toast(r.ok?'Tarif ongkir tersimpan ✓ dan langsung dipakai di toko':r.msg,!r.ok);if(r.ok)await refresh(true)}});
 document.addEventListener('change',e=>{const t=e.target;if(t.dataset.on!==undefined){t.closest('tr').querySelectorAll('[data-z]').forEach(i=>i.disabled=!t.checked);okSim()}else if(t.id&&t.id.startsWith('okS_'))okSim()});
@@ -885,17 +948,17 @@ if(a==='np')return pDlg();if(a==='cl')return $('#dlg').close();
 if(a==='pdf'){const f=document.createElement('input');f.type='file';f.accept='image/*';f.onchange=async()=>{const file=f.files[0];if(!file)return;if(!/^image\//.test(file.type))return toast('Pilih file gambar (JPG atau PNG).',1);if(file.size>20e6)return toast('Foto terlalu besar (maks. 20 MB).',1);try{PF.d=await shrink(file);PF.rm=false;$('#pfp').innerHTML=`<img class="thb" src="${PF.d}" alt="">`;$('#pdr').hidden=false}catch(x){toast('Foto tidak bisa dibaca. Coba file lain.',1)}};f.click();return}
 if(a==='pdr'){PF.d=null;PF.rm=true;const id=($('#pf [data-k=id]')||{}).value,p=D.cat.produk.find(x=>x.id===id)||{h:260,e:'🛍'};$('#pfp').innerHTML=art({...p,f:'',h:p.h,e:p.e});t.hidden=true;return}
 if(a==='upt')return pick('t','TKO-001',t);
-if(a==='rmt'){if(!confirm('Hapus foto sampul?'))return;t.disabled=true;const r=await call('clear_image',{kind:'t',id:'TKO-001'});toast(r.ok?'Foto dihapus ✓':r.msg,!r.ok);return refresh(true)}
+if(a==='rmt'){if(!await ask({t:'Hapus foto sampul?',m:'Foto sampul toko akan dihapus.',danger:1,ok:'Ya, hapus'}))return;t.disabled=true;const r=await call('clear_image',{kind:'t',id:'TKO-001'});toast(r.ok?'Foto dihapus ✓':r.msg,!r.ok);return refresh(true)}
 const sec=t.closest('section'),pid=sec&&sec.dataset.p;
 if(a==='ep')return pDlg(pid);
 const run=async(b,f)=>{b.disabled=true;const o=b.textContent;b.textContent='Menyimpan…';const r=await f();b.disabled=false;b.textContent=o;if(r.ok){toast('Tersimpan ✓');await refresh(true)}else toast(r.msg||'Gagal menyimpan','e')};
 if(a==='upl'){const k=t.dataset.k;return pick(k,k==='v'?t.closest('tr').dataset.s:sec.dataset.p,t)}
-if(a==='rmf'){const k=t.dataset.k;if(!confirm('Hapus foto ini?'))return;return run(t,()=>call('clear_image',{kind:k,id:k==='v'?t.closest('tr').dataset.s:sec.dataset.p}))}
+if(a==='rmf'){const k=t.dataset.k;if(!await ask({t:'Hapus foto ini?',m:'Foto akan dihapus dari produk.',danger:1,ok:'Ya, hapus'}))return;return run(t,()=>call('clear_image',{kind:k,id:k==='v'?t.closest('tr').dataset.s:sec.dataset.p}))}
 if(a==='sv'){const r=t.closest('tr'),nw=r.dataset.new,s=nw?val(r,'s').toUpperCase():r.dataset.s;
 const n=k=>val(r,k),v={s,pid,l:n('l'),p:n('p'),m:n('m'),t:n('t'),w:n('w')};if((nw&&!s)||n('p')===''||n('t')==='')return toast('Harga dan stok wajib diisi (SKU juga untuk varian baru).','e');if(v.w==='')v.w=0;
 return run(t,()=>call('save_variant',{v}))}
-if(a==='dv'){const s=t.closest('tr').dataset.s;if(!confirm(`Hapus varian ${s}? Riwayat pesanan lama tetap tersimpan.`))return;return run(t,()=>call('delete_variant',{s}))}
-if(a==='so'){const o=t.closest('section').dataset.o,st=val(sec,'st'),old=D.pesanan.find(x=>x.id===o).status;if(unpaid(D.pesanan.find(x=>x.id===o))&&/^(Dikemas|Dikirim|Selesai)$/.test(st)&&!confirm('Pembayaran pesanan ini belum dikonfirmasi. Tetap ubah status?'))return;if(st==='Dibatalkan'&&old!=='Dibatalkan'&&!confirm('Batalkan pesanan ini? Stok akan dikembalikan dan tidak bisa diaktifkan lagi.'))return;return run(t,()=>call('order_status',{id:o,status:st,resi:val(sec,'resi')}))}});
+if(a==='dv'){const s=t.closest('tr').dataset.s;if(!await ask({t:'Hapus varian?',m:`Varian ${s} akan dihapus. Riwayat pesanan lama tetap tersimpan.`,danger:1,ok:'Ya, hapus'}))return;return run(t,()=>call('delete_variant',{s}))}
+if(a==='so'){const o=t.closest('section').dataset.o,st=val(sec,'st'),old=D.pesanan.find(x=>x.id===o).status;if(unpaid(D.pesanan.find(x=>x.id===o))&&/^(Dikemas|Dikirim|Selesai)$/.test(st)&&!await ask({t:'Pembayaran belum dikonfirmasi',m:'Pesanan ini belum ditandai lunas. Tetap ubah statusnya?',icon:'w',ok:'Ya, tetap ubah',no:'Kembali'}))return;if(st==='Dibatalkan'&&old!=='Dibatalkan'&&!await ask({t:'Batalkan pesanan?',m:'Stok akan dikembalikan dan pesanan tidak bisa diaktifkan lagi.',danger:1,icon:'w',ok:'Ya, batalkan',no:'Kembali'}))return;return run(t,()=>call('order_status',{id:o,status:st,resi:val(sec,'resi')}))}});
 document.addEventListener('change',e=>{const t=e.target;if(t.dataset.a==='act'){const p=D.cat.produk.find(x=>x.id===t.closest('section').dataset.p);call('save_product',{p:{...p,a:t.checked}}).then(r=>{toast(r.ok?(t.checked?'Produk ditampilkan':'Produk disembunyikan'):r.msg,!r.ok);refresh(true)})}});
 document.addEventListener('input',e=>{if(e.target.id==='sq'){q=e.target.value;const i=e.target.selectionStart;$('#tb').innerHTML=vProd();const n=$('#sq');n.focus();n.setSelectionRange(i,i)}});
 document.addEventListener('submit',async e=>{const f=e.target;if(f.id==='pf'){e.preventDefault();const p={};f.querySelectorAll('[data-k]').forEach(x=>p[x.dataset.k]=x.type==='checkbox'?x.checked:x.value.trim());p.h=Number(p.h);const sb=f.querySelector('button:not([type=button])');if(sb){sb.disabled=true;sb.textContent='Menyimpan…'}let r=await call('save_product',{p});if(r.ok&&PF.d){r=await call('upload_image',{kind:'p',id:p.id,data:PF.d});if(!r.ok)r.msg='Produk tersimpan, tetapi foto gagal diunggah: '+r.msg}else if(r.ok&&PF.rm){const o=D.cat.produk.find(x=>x.id===p.id);if(o&&o.f)await call('clear_image',{kind:'p',id:p.id})}
@@ -1087,7 +1150,7 @@ r.orders.forEach(x=>{const e=ords.find(y=>y.id===x.id);if(e){e.st=x.status;e.res
 ords.sort((a,b)=>b.t-a.t);ords=ords.slice(0,20);ls.set('pl_o',ords);
 show(r.orders.map(x=>ords.find(y=>y.id===x.id)).filter(Boolean))}
 catch(e){o.innerHTML='<p class="err">Koneksi terputus. <button class="btn o" data-act="track">Coba lagi</button></p>'}}
-function vOk(id){const o=ords.find(x=>x.id===id);if(!o)return vOrd();const tip=o.bayar==='COD'?'Siapkan uang pas saat kurir tiba.':'Catat kode ini dan sebutkan saat mengirim bukti pembayaran agar pesanan Anda tidak tertukar. Selesaikan pembayaran dalam 24 jam.';return`<div class="ok-h"><span class="ok-i">${ic('check')}</span><h1>Pesanan berhasil dibuat</h1></div><div class="oc big"><small>Kode pesanan Anda</small><b class="oc-id">${esc(o.id)}</b><span class="oc-d">${ic('clock')} Dipesan ${tglF(o.t)}</span>${payBadge(o)}<button type="button" class="pay-cp" data-act="cpy" data-v="${esc(o.id)}" data-m="Kode pesanan disalin ✓">${ic('copy')} Salin kode</button><p>${tip}</p><p>Lacak kapan saja di menu ${ic('box')} cukup dengan nomor HP.</p></div>${payH(o)}${ordH(o,1)}<div class="bar" style="justify-content:center"><a class="btn p" href="#/">Lanjut belanja</a><a class="btn o" href="#/orders">Lacak pesanan</a></div><p class="mu" style="text-align:center">Memakai perangkat bersama? <button class="lnk" data-act="wipe">Hapus data saya di perangkat ini</button></p>`}
+function vOk(id){const o=ords.find(x=>x.id===id);if(!o)return vOrd();const tip=o.bayar==='COD'?'Siapkan uang pas saat kurir tiba.':'<b>Catat kode ini</b> dan sebutkan saat mengirim bukti pembayaran agar pesanan Anda tidak tertukar. Selesaikan pembayaran dalam <b>24 jam</b>.';return`<div class="ok-h"><span class="ok-i">${ic('check')}</span><h1>Pesanan berhasil dibuat</h1></div><div class="oc big"><div class="ocb-top"><small>Kode pesanan Anda</small><b class="oc-id">${esc(o.id)}</b><div class="ocb-meta"><span class="oc-d">${ic('clock')} Dipesan ${tglF(o.t)}</span>${payBadge(o)}</div><button type="button" class="pay-cp" data-act="cpy" data-v="${esc(o.id)}" data-m="Kode pesanan disalin ✓">${ic('copy')} Salin kode</button></div><div class="ocb-info"><p><span class="ico">${ic('info')}</span><span>${tip}</span></p><p><span class="ico">${ic('box')}</span><span>Lacak kapan saja lewat menu <b>Pesanan saya</b> <span aria-hidden="true">${ic('box').replace('class="i"','class="i inl"')}</span> cukup dengan nomor HP.</span></p></div></div>${payH(o)}${ordH(o,1)}<div class="bar" style="justify-content:center"><a class="btn p" href="#/">Lanjut belanja</a><a class="btn o" href="#/orders">Lacak pesanan</a></div><p class="mu" style="text-align:center">Memakai perangkat bersama? <button class="lnk" data-act="wipe">Hapus data saya di perangkat ini</button></p>`}
 const FAQ=()=>[['Memesan',[['Apakah perlu daftar akun?','Tidak perlu. Cukup isi nama, nomor HP, dan alamat saat checkout. Datanya tersimpan di perangkat Anda untuk belanja berikutnya.'],['Kenapa produk tidak bisa ditambah ke keranjang?','Stok varian tersebut habis, atau jumlah yang dipilih melebihi stok yang tersedia. Pilih varian lain atau kurangi jumlahnya.'],['Bisa mengubah atau membatalkan pesanan?','Bisa selama belum dikirim. Hubungi kami lewat WhatsApp dengan nomor pesanan Anda. Pesanan yang dibatalkan akan mengembalikan stok.']]],
 ['Pengiriman',[['Bagaimana ongkos kirim dihitung?','Dari berat pesanan dan kota tujuan (lihat tabel di bawah): kilogram pertama, lalu tambahan per kilogram berikutnya. Belanja minimal '+rp(CFG.FREE)+' gratis ongkir untuk kurir reguler (JNE, J&T, SiCepat). Kurir Instan tidak ikut promo ini.'],['Kenapa kurir Instan atau COD tidak bisa dipilih?','Kurir Instan tersedia untuk Makassar, Gowa, dan Maros, sedangkan COD khusus Makassar. Isi kota pengiriman dengan benar pada langkah alamat.'],['Kapan pesanan saya dikirim?','Pesanan yang masuk sebelum 15.00 dikemas dan dikirim di hari yang sama.'],['Bagaimana melacak pesanan?','Buka menu Pesanan (ikon kotak) di kanan atas, lalu masukkan nomor HP yang Anda pakai saat checkout. Semua pesanan dengan nomor itu akan muncul. Nomor resi tampil setelah pesanan dikirim.']]],
 ['Pembayaran',[['Metode pembayaran apa saja yang tersedia?','Transfer bank ke rekening Seabank, e-wallet lewat scan QRIS (GoPay, OVO, DANA, ShopeePay, dan lainnya), serta bayar di tempat (COD, khusus Makassar). Nomor rekening dan kode QRIS tampil setelah pesanan dibuat.'],['Kapan harus membayar?','Selesaikan pembayaran dalam 24 jam setelah pesanan dibuat. Untuk COD, siapkan uang pas saat kurir tiba.']]],
@@ -1121,7 +1184,7 @@ try{if(CFG.API&&!off){const res=await fetch(CFG.API,{method:'POST',body:JSON.str
 busy=false;if(!r.ok){fail=r.msg||'Pesanan gagal dibuat.';if(/stok/i.test(fail)){await load();cart=cart.filter(i=>IDX[i.s]&&IDX[i.s].v.t>0);cart.forEach(i=>i.q=Math.min(i.q,IDX[i.s].v.t));saveCart()}draw();return}
 const o={id:r.id,t:Date.now(),total:r.total,bayar:co.bayar,sb:r.sb||(co.bayar==='COD'?'COD':'Menunggu'),hp:co.hp,st:CFG.API&&!off?(r.status||'Diproses'):undefined,it:L.map(l=>({q:l.q,n:l.p.n,l:l.v.l,p:l.v.p}))};ords=[o,...ords].slice(0,20);ls.set('pl_o',ords);
 cart=[];notes=[];saveCart();if(!co.ing)Object.assign(co,{nama:'',hp:'',alamat:'',kota:'',kodepos:'',wil:''});if(CFG.API&&!off)await load();location.hash='#/ok/'+o.id}
-document.addEventListener('click',e=>{const t=e.target.closest('[data-act]');if(!e.target.closest('.sw'))$('#sug').hidden=true;if(!t)return;const a=t.dataset.act,d=+t.dataset.d,p=location.hash.split('/')[2];
+document.addEventListener('click',async e=>{const t=e.target.closest('[data-act]');if(!e.target.closest('.sw'))$('#sug').hidden=true;if(!t)return;const a=t.dataset.act,d=+t.dataset.d,p=location.hash.split('/')[2];
 if(a==='theme'){const n=document.documentElement.dataset.theme==='dark'?'light':'dark';document.documentElement.dataset.theme=n;ls.set('pl_t',n)}
 else if(a==='toast'){$('#toast').hidden=true;tf&&tf()}
 else if(a==='cat'){cat=t.dataset.c;route(true)}
@@ -1146,7 +1209,7 @@ else if(a==='track')track()
 else if(a==='nt'){notes=[];draw()}
 else if(a==='shw'){if(!cart.length)return;const L=lines().map(l=>`- ${l.q}× ${l.p.n} (${l.v.l})`).join('\n');open('https://wa.me/?text='+encodeURIComponent('Keranjang saya di '+DATA.toko.n+':\n'+L+'\n\nBuka keranjang ini: '+cartLink()),'_blank','noopener')}
 else if(a==='cpl'){if(!cart.length)return;const u=cartLink();(navigator.clipboard?navigator.clipboard.writeText(u):Promise.reject()).then(()=>toast('Link keranjang disalin ✓')).catch(()=>prompt('Salin link keranjang ini:',u))}
-else if(a==='wipe'){if(!confirm('Hapus keranjang, alamat, dan riwayat pesanan dari perangkat ini?'))return;['pl_c','pl_ct','pl_co','pl_o','pl_r'].forEach(k=>{try{localStorage.removeItem(k)}catch(e){}});cart=[];ords=[];rec=[];notes=[];lastCart='[]';Object.assign(co,{nama:'',hp:'',alamat:'',kota:'',kodepos:'',wil:'',wil:'',kurir:'JNE',bayar:'TRF',ing:false});saveCart();if(location.hash==='#/'||!location.hash)route();else location.hash='#/';toast('Data Anda di perangkat ini sudah dihapus ✓')}
+else if(a==='wipe'){if(!await ask({t:'Hapus data di perangkat ini?',m:'Keranjang, alamat, dan riwayat pesanan di perangkat ini akan dihapus.',danger:1,ok:'Ya, hapus'}))return;['pl_c','pl_ct','pl_co','pl_o','pl_r'].forEach(k=>{try{localStorage.removeItem(k)}catch(e){}});cart=[];ords=[];rec=[];notes=[];lastCart='[]';Object.assign(co,{nama:'',hp:'',alamat:'',kota:'',kodepos:'',wil:'',wil:'',kurir:'JNE',bayar:'TRF',ing:false});saveCart();if(location.hash==='#/'||!location.hash)route();else location.hash='#/';toast('Data Anda di perangkat ini sudah dihapus ✓')}
 else if(a==='back'){step--;fail='';draw()}
 else if(a==='next'){if(step===1){if(!val()){draw();const k=Object.keys(er)[0];$(`[data-f=${k}]`)?.focus();return}if(!bdg()&&co.bayar==='COD')co.bayar='TRF';{const ss=sub();if(kcost(kur(),ss)==null){const f=CFG.K.find(k=>kcost(k,ss)!=null);if(f)co.kurir=f.id}}saveCo()}
 if(step<3){step++;draw();scrollTo(0,0)}else place()}
