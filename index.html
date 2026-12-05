@@ -823,6 +823,76 @@ html:not([data-theme=dark]) .hd .ac .moon{display:inline}
 @keyframes wGlow{50%{transform:scale(1.12);opacity:.7}}
 @keyframes wBar{to{transform:none}}
 @media(prefers-reduced-motion:reduce){#wlc *{animation-duration:.01s!important;animation-delay:0s!important}}
+</style><style id="rv-css">
+.rvb{margin:14px 0 4px;padding:14px 16px;border-radius:16px;border:1px solid color-mix(in srgb,var(--ac) 45%,var(--bd));background:linear-gradient(135deg,color-mix(in srgb,var(--ac) 14%,var(--cd)),var(--cd))}
+.rvb .rv-t{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.rvb .rv-t>div{flex:1;min-width:190px}
+.rvb .rv-t b{display:block;font:700 1rem var(--hf)}
+.rvb .rv-t small{color:var(--mu);font-size:.82rem}
+.rvs{display:inline-flex;gap:3px;vertical-align:middle}
+.rvs svg{width:20px;height:20px;fill:none;stroke:var(--ac);stroke-width:1.6;stroke-linejoin:round}
+.rvs svg.on{fill:var(--ac)}
+.rvb .rv-q{display:inline-flex;gap:2px;padding:0;border:0;background:none;cursor:pointer}
+.rvb .rv-q svg{width:26px;height:26px;fill:none;stroke:var(--ac);stroke-width:1.6;stroke-linejoin:round;transition:transform .15s,fill .15s}
+.rvb .rv-q:hover svg{transform:scale(1.12)}
+.rvb .rv-q:hover svg,.rvb .rv-q:focus-visible svg{fill:color-mix(in srgb,var(--ac) 55%,transparent)}
+.rvb .rv-done{display:flex;flex-direction:column;gap:8px}
+.rvb .rv-hd{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.rvb .rv-hd b{font:700 .95rem var(--hf)}
+.rvb .rv-tags{display:flex;gap:6px;flex-wrap:wrap}
+.rvb .rv-tags span{font:700 .72rem var(--bf);padding:4px 10px;border-radius:99px;background:color-mix(in srgb,var(--bt) 16%,transparent);color:var(--bt)}
+[data-theme=dark] .rvb .rv-tags span{color:#A9D08A}
+.rvb .rv-tx{margin:0;font-size:.9rem;line-height:1.55;white-space:pre-wrap;word-break:break-word}
+.rvb .rv-st2{font-size:.78rem;color:var(--mu);display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.rvb .rv-st2 .ok{color:var(--bt);font-weight:700}
+[data-theme=dark] .rvb .rv-st2 .ok{color:#A9D08A}
+.rvb .rv-st2 .wn{color:#B45309;font-weight:700}
+.rvb .rv-st2 button{border:0;background:none;color:var(--pr);font:700 .78rem var(--bf);text-decoration:underline;cursor:pointer;padding:0}
+#rvd{border:0;border-radius:22px;padding:0;width:min(520px,94vw);max-height:92vh;background:var(--cd);color:var(--tx);box-shadow:0 30px 80px -20px #000c;overflow:hidden}
+#rvd::backdrop{background:#1F1810b0;backdrop-filter:blur(3px)}
+#rvd[open]{animation:rvIn .35s cubic-bezier(.2,.9,.3,1.1)}
+@keyframes rvIn{from{opacity:0;transform:translateY(24px) scale(.96)}to{opacity:1;transform:none}}
+#rvd .rv-w{display:flex;flex-direction:column;max-height:92vh}
+#rvd .rv-top{position:relative;padding:22px 24px 18px;background:linear-gradient(135deg,#2a2015,#14110D);color:#F3E8CC;border-bottom:1px solid #C98A2B66}
+#rvd .rv-top:after{content:"";position:absolute;left:24px;right:24px;bottom:0;height:1px;background:linear-gradient(90deg,transparent,#D9A63C,transparent)}
+#rvd .rv-top small{font:700 .68rem var(--bf);letter-spacing:.3em;text-transform:uppercase;color:#D9A63C}
+#rvd .rv-top h3{margin:6px 0 4px;font:700 1.55rem/1.15 var(--hf)}
+#rvd .rv-top p{margin:0;font-size:.82rem;color:#BFB08F}
+#rvd .rv-x{position:absolute;top:14px;right:14px;width:36px;height:36px;border-radius:50%;border:1px solid #ffffff2b;background:#ffffff12;color:#F3E8CC;font-size:1.2rem;line-height:1;cursor:pointer;transition:background .2s}
+#rvd .rv-x:hover{background:#ffffff26}
+#rvd .rv-b{padding:20px 24px;overflow:auto;display:flex;flex-direction:column;gap:18px}
+#rvd .rv-b label,#rvd .rv-lb{font:700 .85rem var(--bf);display:block;margin-bottom:8px}
+#rvd .rv-b label span,#rvd .rv-lb span{font-weight:500;color:var(--mu)}
+#rvd .rv-sw{display:flex;flex-direction:column;align-items:center;gap:8px;padding:14px;border-radius:16px;background:var(--bg);border:1px solid var(--bd)}
+#rvd .rv-sr{display:flex;gap:6px}
+#rvd .rv-sr button{width:46px;height:46px;padding:0;border:0;background:none;cursor:pointer;border-radius:12px;transition:transform .15s}
+#rvd .rv-sr button:hover{transform:scale(1.12)}
+#rvd .rv-sr button:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+#rvd .rv-sr svg{width:100%;height:100%;fill:none;stroke:var(--ac);stroke-width:1.5;stroke-linejoin:round;transition:fill .15s,transform .25s}
+#rvd .rv-sr button.on svg{fill:var(--ac);filter:drop-shadow(0 3px 8px #D9A63C77)}
+#rvd .rv-sr button.pop svg{animation:rvPop .35s ease}
+@keyframes rvPop{50%{transform:scale(1.3) rotate(-8deg)}}
+#rvd .rv-lab{font:700 .95rem var(--hf);min-height:1.3em;color:var(--pr)}
+#rvd .rv-tg{display:flex;gap:8px;flex-wrap:wrap}
+#rvd .rv-tg button{font:600 .8rem var(--bf);padding:8px 13px;border-radius:99px;border:1.5px solid var(--bd);background:var(--bg);color:var(--tx);cursor:pointer;transition:all .2s}
+#rvd .rv-tg button:hover{border-color:var(--ac)}
+#rvd .rv-tg button[aria-pressed=true]{background:var(--bt);border-color:var(--bt);color:#fff}
+#rvd textarea,#rvd input{width:100%;box-sizing:border-box;padding:12px 14px;border-radius:12px;border:1.5px solid var(--bd);background:var(--bg);color:var(--tx);font:500 .92rem var(--bf)}
+#rvd textarea{min-height:104px;resize:vertical}
+#rvd textarea:focus,#rvd input:focus{outline:none;border-color:var(--ac);box-shadow:0 0 0 3px color-mix(in srgb,var(--ac) 25%,transparent)}
+#rvd .rv-ct{text-align:right;font-size:.74rem;color:var(--mu);margin-top:4px}
+#rvd .rv-er{margin:0;color:#B91C1C;font:600 .84rem var(--bf);min-height:0}
+[data-theme=dark] #rvd .rv-er{color:#FCA5A5}
+#rvd .rv-ft{display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap;padding:14px 24px 20px;border-top:1px solid var(--bd)}
+#rvd .rv-pv{font-size:.74rem;color:var(--mu);margin:0}
+#rvd .rv-ty{padding:34px 26px 28px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:10px}
+#rvd .rv-ty .ck{width:72px;height:72px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#F0CB6A,#C98A2B);box-shadow:0 0 0 8px color-mix(in srgb,var(--ac) 22%,transparent);animation:rvCk .6s cubic-bezier(.2,.9,.3,1.4)}
+#rvd .rv-ty .ck svg{width:34px;height:34px;fill:none;stroke:#1F1810;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+@keyframes rvCk{from{transform:scale(.3);opacity:0}to{transform:none;opacity:1}}
+#rvd .rv-ty h3{margin:6px 0 0;font:700 1.5rem var(--hf)}
+#rvd .rv-ty p{margin:0;color:var(--mu);font-size:.9rem;max-width:34ch}
+@media(max-width:480px){#rvd .rv-sr button{width:42px;height:42px}#rvd .rv-b{padding:16px 18px}#rvd .rv-top{padding:20px 18px 16px}#rvd .rv-ft{padding:12px 18px 16px}#rvd .rv-ft .btn{flex:1}}
+@media(prefers-reduced-motion:reduce){#rvd[open],#rvd .ck,#rvd .rv-sr button.pop svg{animation:none}}
 </style></head><body>
 <div id="wlc" role="status" aria-live="polite"><div class="glow"></div><div class="wc"><div class="mk"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="58"/><circle cx="60" cy="60" r="52"/></svg><img id="wlcL" alt="Logo Nusa Rasa"></div><div class="ln"><i></i><small>Selamat datang</small><i></i></div><h1>Nusa Rasa</h1><p>Cita rasa Nusantara, langsung dari dapur pengrajin</p><div class="bar"></div></div></div>
 <script>(function(){var w=document.getElementById('wlc'),d=0;function bye(){if(d)return;d=1;w.classList.add('out');document.documentElement.style.overflow='';setTimeout(function(){w.remove();var c=document.getElementById('wlc-css');c&&c.remove()},1000)}document.documentElement.style.overflow='hidden';var l=document.getElementById('wlcL');function lg(){var g=document.querySelector('header .lg')||document.querySelector('.hd img');if(g&&g.src){l.src=g.src;l.hidden=false;return 1}}if(!lg()){l.hidden=true;document.addEventListener('DOMContentLoaded',lg)}w.addEventListener('click',bye);setTimeout(bye,3800)})();</script>
@@ -1190,7 +1260,38 @@ if((o.bayar==='TRF'||o.bayar==='EWL')&&payOf(o)==='Dibayar')return`<section clas
 if(o.bayar==='TRF')return`<section class="pay" aria-label="Instruksi transfer bank"><div class="pay-h"><span class="ic">${ic('bank')}</span><div><b>Transfer Bank</b><small>Selesaikan pembayaran dalam 24 jam</small></div></div><div class="pay-grid"><div class="pay-card"><span class="pay-bk">${esc(P.bank)}</span><small>Nomor rekening</small><div class="pay-no">${fnum(P.no)}</div><div class="pay-an"><small>Atas nama</small><b>${esc(P.an)}</b></div><button type="button" class="pay-cp" data-act="cpy" data-v="${P.no}" data-m="Nomor rekening disalin ✓">${ic('copy')} Salin no. rekening</button></div><div class="pay-side">${payAmt(o)}${payStp(['Salin nomor rekening dan nominal di samping.','Transfer lewat m-banking atau aplikasi bank Anda. Pastikan nama penerima <b>'+esc(P.an)+'</b>.','Kirim bukti transfer lewat WhatsApp dan <b>sebutkan kode pesanan '+esc(o.id)+'</b> agar tidak tertukar.'])}</div></div><a class="btn pay-wa" target="_blank" rel="noopener" href="${waPay(o,'transfer '+P.bank)}">${ic('chat')} Kirim bukti pembayaran</a></section>`;
 if(o.bayar==='EWL')return`<section class="pay" aria-label="Instruksi pembayaran QRIS"><div class="pay-h"><span class="ic">${ic('qr')}</span><div><b>Bayar dengan QRIS</b><small>GoPay, OVO, DANA, ShopeePay, dan m-banking apa pun</small></div></div><div class="pay-grid"><div class="pay-qr"><img src="${P.qris}" alt="Kode QRIS ${esc(DATA.toko.n)}" width="300" height="298"><a class="pay-cp dk" href="${P.qris}" download="QRIS-${esc(DATA.toko.n.replace(/\s+/g,'-'))}.png">${ic('dl')} Simpan kode QR</a></div><div class="pay-side">${payAmt(o)}${payStp(['Buka aplikasi e-wallet atau m-banking, lalu pilih <b>Scan / Bayar</b>.','Scan kode QRIS, lalu <b>masukkan nominal</b> sesuai total pesanan.','Kirim bukti pembayaran lewat WhatsApp dan <b>sebutkan kode pesanan '+esc(o.id)+'</b> agar tidak tertukar.'])}<p class="pay-n">${ic('info')}<span>Di HP, tekan <b>Simpan kode QR</b> lalu pilih dari galeri di aplikasi pembayaran Anda.</span></p></div></div><a class="btn pay-wa" target="_blank" rel="noopener" href="${waPay(o,'QRIS')}">${ic('chat')} Kirim bukti pembayaran</a></section>`;
 return''}
-const ordH=(o,np)=>`<div class="box" style="margin-bottom:12px">${np?`<div class="mu">Dipesan ${tglF(o.t)}</div>`:ocH(o)}${tl(o)}${o.it.map(i=>`<div class="l"><span>${i.q}× ${esc(i.n)} <span class="mu">(${esc(i.l)})</span></span><span>${rp(i.q*i.p)}</span></div>`).join('')}<div class="l tot"><span>Total</span><span>${rp(o.total)}</span></div>${!np&&payWait(o)?`<details class="pay-d"><summary>${ic('bolt')} Lihat cara pembayaran</summary>${payH(o)}</details>`:''}<button class="btn o" data-act="again" data-o="${esc(o.id)}">${ic('refresh')} Beli lagi</button></div>`;
+const RVSTAR='<path d="M12 2.6l2.9 6 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.2 1.1-6.5L2.6 9.5l6.5-.9z"/>',RVL=['','Sangat kecewa','Kurang puas','Cukup baik','Puas','Sangat puas'],RVT=['Rasa enak','Kemasan rapi','Pengiriman cepat','Sesuai deskripsi','Harga sepadan','Pelayanan ramah'];
+const rvAll=()=>ls.get('pl_rv',{}),rvSet=(id,v)=>{const a=rvAll();a[id]=v;ls.set('pl_rv',a)};
+const rvStars=n=>`<span class="rvs" role="img" aria-label="${n} dari 5 bintang">${[1,2,3,4,5].map(i=>`<svg viewBox="0 0 24 24" class="${i<=n?'on':''}" aria-hidden="true">${RVSTAR}</svg>`).join('')}</span>`;
+const rvInner=o=>{const v=rvAll()[o.id];if(!v)return`<div class="rv-t"><div><b>Pesanan sudah sampai. Bagaimana pengalaman Anda?</b><small>Beri rating dan ulasan untuk membantu pembeli lain.</small></div><button type="button" class="rv-q" data-rv="open" data-o="${esc(o.id)}" aria-label="Beri rating, mulai dari bintang">${[1,2,3,4,5].map(i=>`<svg viewBox="0 0 24 24" data-r="${i}" aria-hidden="true">${RVSTAR}</svg>`).join('')}</button><button type="button" class="btn p" data-rv="open" data-o="${esc(o.id)}">Tulis ulasan</button></div>`;
+return`<div class="rv-done"><div class="rv-hd"><b>Ulasan Anda</b>${rvStars(v.r)}<span class="mu">${esc(RVL[v.r]||'')}</span></div>${v.tg&&v.tg.length?`<div class="rv-tags">${v.tg.map(x=>`<span>${esc(x)}</span>`).join('')}</div>`:''}${v.tx?`<p class="rv-tx">${esc(v.tx)}</p>`:''}<div class="rv-st2">${v.sent?`<span class="ok">✓ Terkirim ke toko</span>`:`<span class="wn">Tersimpan di perangkat, belum terkirim ke toko</span><button type="button" data-rv="retry" data-o="${esc(o.id)}">Kirim ulang</button>`}<span>${tglF(v.t)}${v.nm?' · '+esc(v.nm):''}</span></div></div>`};
+const rvB=o=>o&&o.st==='Selesai'?`<div class="rvb" data-rvid="${esc(o.id)}">${rvInner(o)}</div>`:'';
+const rvRefresh=o=>{document.querySelectorAll('.rvb').forEach(e=>{if(e.dataset.rvid===o.id)e.innerHTML=rvInner(o)})};
+async function rvSend(o,v){const body={action:'review',id:o.id,hp:o.hp||'',rating:v.r,tags:v.tg,text:v.tx,nama:v.nm};try{if(!CFG.API||off)return false;const res=await fetch(CFG.API,{method:'POST',body:JSON.stringify(body)}),r=await res.json();return !!(r&&r.ok)}catch(e){return false}}
+function rvOpen(id,pre){const o=ords.find(x=>x.id===id);if(!o)return;let d=document.getElementById('rvd');if(!d){d=document.createElement('dialog');d.id='rvd';d.setAttribute('aria-labelledby','rvh');document.body.appendChild(d)}
+let r=pre||0,busy=false;const names=(o.it||[]).map(i=>i.n);const sub=names.length?names.slice(0,2).map(esc).join(', ')+(names.length>2?` +${names.length-2} lainnya`:''):'';
+d.innerHTML=`<div class="rv-w"><div class="rv-top"><small>Pesanan selesai</small><h3 id="rvh">Beri ulasan Anda</h3><p>${esc(o.id)}${sub?' · '+sub:''}</p><button type="button" class="rv-x" aria-label="Tutup" data-c>×</button></div><div class="rv-b"><div class="rv-sw"><div class="rv-lb" style="margin:0">Seberapa puas Anda?</div><div class="rv-sr" role="radiogroup" aria-label="Rating bintang">${[1,2,3,4,5].map(i=>`<button type="button" role="radio" aria-checked="false" aria-label="${i} bintang, ${RVL[i]}" data-r="${i}"><svg viewBox="0 0 24 24" aria-hidden="true">${RVSTAR}</svg></button>`).join('')}</div><div class="rv-lab" id="rvlab" aria-live="polite">Pilih jumlah bintang</div></div><div><div class="rv-lb">Apa yang Anda suka? <span>(opsional)</span></div><div class="rv-tg">${RVT.map(t=>`<button type="button" aria-pressed="false" data-t="${esc(t)}">${esc(t)}</button>`).join('')}</div></div><div><label for="rvTx">Ceritakan pengalaman Anda <span>(opsional)</span></label><textarea id="rvTx" maxlength="500" placeholder="Bagaimana rasa, kemasan, dan pengirimannya?"></textarea><div class="rv-ct"><span id="rvCt">0</span>/500</div></div><div><label for="rvNm">Nama yang ditampilkan <span>(opsional)</span></label><input id="rvNm" maxlength="40" autocomplete="off" placeholder="Mis. Rina atau Anonim" value="${esc((typeof co==='object'&&co&&co.nama)||'')}"></div><p class="rv-pv">Nomor HP dan alamat Anda tidak ditampilkan.</p><p class="rv-er" id="rvEr" role="alert"></p></div><div class="rv-ft"><button type="button" class="btn o" data-c>Nanti saja</button><button type="button" class="btn p" id="rvGo">Kirim ulasan</button></div></div>`;
+const q=x=>d.querySelector(x),btns=[...d.querySelectorAll('.rv-sr button')];
+const paint=n=>{btns.forEach((b,i)=>{b.classList.toggle('on',i<n)})};
+const pick=n=>{r=n;paint(n);btns.forEach((b,i)=>{b.setAttribute('aria-checked',i+1===n?'true':'false');b.tabIndex=i+1===n||(!n&&i===0)?0:-1;b.classList.remove('pop')});const b=btns[n-1];if(b){void b.offsetWidth;b.classList.add('pop')}q('#rvlab').textContent=n?RVL[n]:'Pilih jumlah bintang';q('#rvEr').textContent=''};
+btns.forEach((b,i)=>{b.addEventListener('click',()=>pick(i+1));b.addEventListener('mouseenter',()=>{paint(i+1);q('#rvlab').textContent=RVL[i+1]});b.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowUp'){e.preventDefault();const n=Math.min(5,(r||0)+1);pick(n);btns[n-1].focus()}else if(e.key==='ArrowLeft'||e.key==='ArrowDown'){e.preventDefault();const n=Math.max(1,(r||2)-1);pick(n);btns[n-1].focus()}})});
+q('.rv-sr').addEventListener('mouseleave',()=>{paint(r);q('#rvlab').textContent=r?RVL[r]:'Pilih jumlah bintang'});
+d.querySelectorAll('.rv-tg button').forEach(b=>b.addEventListener('click',()=>b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')==='true'?'false':'true')));
+q('#rvTx').addEventListener('input',e=>{q('#rvCt').textContent=e.target.value.length});
+d.querySelectorAll('[data-c]').forEach(b=>b.addEventListener('click',()=>{if(!busy)d.close()}));
+d.addEventListener('cancel',e=>{if(busy)e.preventDefault()});
+d.addEventListener('click',e=>{if(e.target===d&&!busy)d.close()});
+q('#rvGo').addEventListener('click',async()=>{if(busy)return;if(!r){q('#rvEr').textContent='Pilih rating bintang dulu ya.';q('.rv-sr').scrollIntoView({block:'center'});return}
+busy=true;const go=q('#rvGo');go.disabled=true;go.textContent='Mengirim…';
+const v={r,tg:[...d.querySelectorAll('.rv-tg button[aria-pressed=true]')].map(b=>b.dataset.t),tx:q('#rvTx').value.trim().slice(0,500),nm:q('#rvNm').value.trim().slice(0,40),t:Date.now(),sent:false};
+v.sent=await rvSend(o,v);rvSet(o.id,v);rvRefresh(o);busy=false;
+d.innerHTML=`<div class="rv-ty"><div class="ck"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div><h3>Terima kasih!</h3>${rvStars(v.r)}<p>${v.sent?'Ulasan Anda sudah kami terima dan sangat berarti bagi kami.':'Ulasan Anda tersimpan di perangkat ini. Saat ini belum bisa dikirim ke toko; Anda bisa menekan “Kirim ulang” di kartu pesanan.'}</p><button type="button" class="btn p" id="rvOk" style="margin-top:12px">Tutup</button></div>`;
+q('#rvOk').addEventListener('click',()=>d.close())});
+d.showModal();if(pre)pick(pre);else btns[0].tabIndex=0;(pre?q('#rvTx'):btns[0]).focus()}
+document.addEventListener('click',async e=>{const t=e.target.closest('[data-rv]');if(!t)return;const o=ords.find(x=>x.id===t.dataset.o);if(!o)return;
+if(t.dataset.rv==='open'){const sv=e.target.closest('svg[data-r]');rvOpen(o.id,sv?+sv.dataset.r:0)}
+else if(t.dataset.rv==='retry'){const v=rvAll()[o.id];if(!v)return;t.disabled=true;t.textContent='Mengirim…';v.sent=await rvSend(o,v);rvSet(o.id,v);rvRefresh(o);toast(v.sent?'Ulasan terkirim ✓':'Belum bisa terkirim, coba lagi nanti',!v.sent)}});
+const ordH=(o,np)=>`<div class="box" style="margin-bottom:12px">${np?`<div class="mu">Dipesan ${tglF(o.t)}</div>`:ocH(o)}${tl(o)}${o.it.map(i=>`<div class="l"><span>${i.q}× ${esc(i.n)} <span class="mu">(${esc(i.l)})</span></span><span>${rp(i.q*i.p)}</span></div>`).join('')}<div class="l tot"><span>Total</span><span>${rp(o.total)}</span></div>${!np&&payWait(o)?`<details class="pay-d"><summary>${ic('bolt')} Lihat cara pembayaran</summary>${payH(o)}</details>`:''}${rvB(o)}<button class="btn o" data-act="again" data-o="${esc(o.id)}">${ic('refresh')} Beli lagi</button></div>`;
 function vOrd(){return`<h1 style="font:800 2rem var(--hf);margin:0 0 14px">Pesanan saya</h1><div class="box" style="margin-bottom:16px"><b>Lacak pesanan tanpa akun</b><span class="mu">Masukkan nomor HP yang dipakai saat checkout. Demi privasi, pesanan baru ditampilkan setelah nomor diisi.</span><div class="bar"><input id="thp" type="tel" inputmode="tel" autocomplete="off" placeholder="Nomor HP, mis. 081234567890" style="flex:1;min-width:220px;padding:11px 14px;border-radius:12px;border:1.5px solid var(--bd);background:var(--bg)" aria-label="Nomor HP"><button class="btn p" data-act="track">Lacak</button></div><div id="trk" aria-live="polite"></div></div><p class="mu" style="text-align:center">Memakai perangkat bersama? <button class="lnk" data-act="wipe">Hapus data saya di perangkat ini</button></p>`}
 async function api(q){const r=await fetch(CFG.API+'?'+q+'&t='+Date.now());return r.json()}
 async function sync(){if(!CFG.API||off)return;let ch=false;
