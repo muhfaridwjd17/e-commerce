@@ -1540,7 +1540,7 @@ function add(s,n){const x=IDX[s],c=cart.find(i=>i.s===s),cur=c?c.q:0;if(cur>=x.v
 if(c)c.q=Math.min(cur+n,x.v.t);else cart.push({s,q:Math.min(n,x.v.t),n:lbl(x),pr:x.v.p});saveCart();return true}
 function fly(){if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;const a=$('#pa'),c=$('.cartb');if(!a)return;const r=a.getBoundingClientRect(),b=c.getBoundingClientRect(),g=document.createElement('div');g.className='fly';const im=$('#pa img');if(im){const i=new Image();i.src=im.currentSrc||im.src;i.style.cssText='width:72px;height:72px;border-radius:18px;object-fit:cover;box-shadow:0 8px 20px #0006';g.appendChild(i)}else g.innerHTML=pico(DATA.produk.find(p=>p.id===location.hash.split('/')[2])||{});g.style.cssText=`left:${r.left+r.width/2}px;top:${r.top+r.height/2}px`;document.body.appendChild(g);
 g.animate([{transform:'scale(2)',opacity:1},{transform:`translate(${b.left-r.left-r.width/2+12}px,${b.top-r.top-r.height/2}px) scale(.4)`,opacity:.4}],{duration:700,easing:'ease-in'}).onfinish=()=>{g.remove();c.animate([{transform:'scale(1.3)'},{transform:'scale(1)'}],250)}}
-async function load(){const u=CFG.API;if(!u){off=false;return}const ac=new AbortController(),t=setTimeout(()=>ac.abort(),9000);
+async function load(ms=9000){const u=CFG.API;if(!u){off=false;return}const ac=new AbortController(),t=setTimeout(()=>ac.abort(),ms);
 try{const r=await fetch(u+'?t='+Date.now(),{signal:ac.signal}),d=await r.json();if(!d.produk)throw 0;DATA=d;off=false;if(d.kirim&&d.kirim.k){CFG.FREE=d.kirim.free;CFG.K=d.kirim.k.map(k=>({...k,fr:(k.fr||/^INSTAN/i.test(k.id||''))?1:0}))}}catch(e){off=true}clearTimeout(t);idx();if(!off)checkCart()}
 function local(b){const it=b.items;for(const i of it){const x=IDX[i.s];if(!x||x.v.t<i.q)return{ok:false,msg:`Stok ${x?x.p.n:'produk'} tidak cukup.`}}
 let s=0;it.forEach(i=>{const x=IDX[i.s];x.v.t-=i.q;s+=x.v.p*i.q});const o=ong(s);return{ok:true,id:'NR-'+new Date().toISOString().slice(2,10).replace(/-/g,'')+'-'+Math.floor(1000+Math.random()*9000),total:s+o}}
@@ -1600,16 +1600,26 @@ idx();if(CFG.API){app.innerHTML='<div class="grid">'+'<div class="sk"></div>'.re
 del.pm-x{opacity:.6;font-weight:400;font-size:.8em;margin-right:6px}
 .pm-d{display:inline-block;font:800 .72rem var(--bf);font-style:normal;background:#B42318;color:#fff;border-radius:99px;padding:2px 8px;margin-left:6px;vertical-align:middle}
 .pm-h{margin:6px 0 18px}.pm-h h1{font:700 clamp(2rem,5vw,3rem)/1.1 var(--hf);margin:0 0 6px}.pm-h p{margin:0;color:var(--mu);max-width:60ch}
-.pm-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:20px}
-.pm-post{background:var(--cd);border:1px solid var(--bd);border-radius:24px;overflow:hidden}
-.pm-top{display:flex;gap:10px;align-items:center;padding:12px 16px}.pm-top i{width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,#F0CB6A,#C98A2B);color:#1F1810;font:700 .8rem/36px var(--hf);font-style:normal;text-align:center}
-.pm-img{position:relative;aspect-ratio:1;display:flex;flex-direction:column;justify-content:flex-end;padding:20px;color:#FBEFCB;background:#3A2312 center/cover}
-.pm-img:before{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#120E08f2,#120E0844 60%,#120E0811)}.pm-img>*{position:relative}
-.pm-img strong{font:700 3rem/1 var(--hf);color:#F0CB6A}.pm-img b{font:700 1.35rem var(--hf)}.pm-img span{font-weight:700;font-size:1.2rem}
-.pm-b{padding:14px 16px 18px;display:grid;gap:10px}.pm-b p{margin:0}
+.pm-hero{position:relative;overflow:hidden;margin:6px 0 22px;padding:clamp(22px,4vw,40px);border-radius:28px;background:linear-gradient(135deg,#2A1B0E,#4A2E14 60%,#3F5A2E);color:#FBEFCB;border:1px solid #E3C77A55}
+.pm-hero h1{font:700 clamp(2.1rem,5vw,3.2rem)/1.05 var(--hf);color:#F0CB6A;margin:0 0 8px}.pm-hero p{margin:0;max-width:56ch;color:#F3E8CCd9}
+.pm-sum{display:flex;flex-wrap:wrap;gap:10px 34px;margin:20px 0 0;padding-top:16px;border-top:1px solid #E3C77A44}.pm-sum div{display:flex;flex-direction:column-reverse}.pm-sum dt{font-size:.85rem;color:#F3E8CCb3}.pm-sum dd{margin:0;font:700 1.6rem var(--hf)}
+.pm-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:20px}
+.pm-post{display:flex;flex-direction:column;background:var(--cd);border:1px solid var(--bd);border-radius:24px;overflow:hidden}
+.pm-img{position:relative;display:grid;place-items:center;aspect-ratio:4/3;background:linear-gradient(135deg,#3A2312,#6B4A1E) center/cover;color:#F0CB6A}.pm-img>.i{width:64px;height:64px}
+.pm-seal{position:absolute;top:14px;left:14px;padding:6px 14px;border-radius:99px;background:linear-gradient(135deg,#F0CB6A,#C98A2B);color:#1F1810;font:700 1.25rem var(--hf);box-shadow:0 8px 18px -8px #000}
+.pm-b{flex:1;display:flex;flex-direction:column;gap:10px;padding:16px 18px 18px}.pm-b h2{margin:0;font:700 1.45rem/1.15 var(--hf)}.pm-b p{margin:0}
+.pm-pr{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px}.pm-pr strong{font-size:1.35rem;color:var(--pr)}.pm-pr del{margin:0;font-size:.95rem}.pm-pr span{flex-basis:100%;font-size:.88rem;font-weight:700;color:var(--ok)}
+.pm-inf{margin:0;padding:10px 0;border-block:1px dashed var(--bd);font-size:.9rem}.pm-inf div{display:flex;justify-content:space-between;gap:12px;padding:2px 0}.pm-inf dt{color:var(--mu)}.pm-inf dd{margin:0;font-weight:700;text-align:right}
+.pm-b .shr{margin-top:auto}
+.pm-sk{margin-top:26px;padding:20px 22px;border-radius:20px;background:var(--cd);border:1px solid var(--bd)}.pm-sk h2{margin:0 0 8px;font:700 1.35rem var(--hf)}.pm-sk ul{margin:0;padding-left:20px}
 .pm-tz{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin:20px 0;padding:18px 22px;border-radius:22px;border:1.5px dashed var(--ac);background:var(--cd)}
 .pv{max-width:760px}.pv section{background:var(--cd);border:1px solid var(--bd);border-radius:18px;padding:18px 22px;margin-bottom:12px}.pv h2{margin:0 0 6px;font-size:1.3rem}.pv ul{margin:0;padding-left:20px}.pv section p{margin:0}
-.pm-adm label input,.pm-adm label select,.pm-adm label textarea{width:100%}
+.pm-adm{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;align-items:start}@media(max-width:1000px){.pm-adm{grid-template-columns:1fr}}
+.pm-adm label input,.pm-adm label select,.pm-adm label textarea{width:100%;box-sizing:border-box}.pm-adm label input[type=checkbox]{width:auto}
+.pm-adm fieldset{border:0;margin:0 0 16px;padding:0;min-width:0}.pm-adm legend{padding:0;margin-bottom:8px;font:700 1.05rem var(--hf);color:var(--pr)}
+.pm-2{display:grid;grid-template-columns:1fr 1fr;gap:10px}@media(max-width:520px){.pm-2{grid-template-columns:1fr}}
+#pmv{margin:8px 0 0;padding:10px 14px;border-radius:14px;border:1px dashed var(--bd);line-height:1.7}
+.pm-adm .ad-qo{flex-wrap:wrap}.pm-adm .bd.on{background:#DCFCE7;color:#166534}.pm-adm .bd.off{background:#FEE2E2;color:#991B1B}
 </style>
 <script>
 (function(){
@@ -1621,9 +1631,23 @@ const cari=h=>DATA.produk.find(p=>p.id===String(h||'').split('/p/')[1]);
 const back=t=>`<nav class="crumb"><a class="bk" href="#/">${ic('back')}Beranda</a><span class="sep">›</span><span class="cur">${t}</span></nav>`;
 
 /* Halaman 7: postingan promosi */
-function vPromo(){const L=promos();
-return back('Promo')+`<div class="pm-h"><h1>Promo Nusa Rasa</h1><p>Harga promo langsung terpasang di keranjang. Berlaku selama periode promo dan persediaan masih ada.</p></div>`+(L.length?`<div class="pm-g">${L.map(p=>{const v=murah(p),teks=p.pm.teks||`Nikmati ${p.n} dari ${p.o} dengan diskon ${p.pm.pct}%.`,wa=`${teks}\n${location.href.split('#')[0]}#/p/${p.id}`;
-return`<article class="pm-post"><div class="pm-top"><i>NR</i><div><b>${esc(DATA.toko.n)}</b><br><small class="mu">${esc(p.o)}</small></div></div><div class="pm-img" ${p.f?`style="background-image:url('${esc(imgU(p.f,800))}')"`:''}><strong>Diskon ${p.pm.pct}%</strong><b>${esc(p.n)}</b><span>${p.v.length>1?'mulai ':''}<del class="pm-x">${rp(v.p0)}</del>${rp(v.p)}</span></div><div class="pm-b"><p>${esc(teks)}</p><small class="mu">${p.pm.sampai?'Berlaku sampai '+tgl(p.pm.sampai):'Selama persediaan masih ada'}</small><div class="shr"><a class="btn p" href="#/p/${p.id}">Beli sekarang</a><a class="btn o" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(wa)}">Bagikan</a></div></div></article>`}).join('')}</div>`:`<div class="empty"><b>${ic('bag')}</b>Belum ada promo saat ini.<p><a class="btn p" href="#/">Lihat semua produk</a></p></div>`)}
+const habis=p=>!p.v.some(v=>v.t>0);
+function kartu(p){const v=murah(p),teks=p.pm.teks||`Nikmati ${p.n} dari ${p.o} dengan diskon ${p.pm.pct}%.`,wa=`${teks}\n${location.href.split('#')[0]}#/p/${p.id}`;
+return`<article class="pm-post"><div class="pm-img" ${p.f?`style="background-image:url('${esc(imgU(p.f,800))}')"`:''}>${p.f?'':pico(p)}<span class="pm-seal">Diskon ${p.pm.pct}%</span></div><div class="pm-b"><div><h2>${esc(p.n)}</h2><small class="mu">${esc(p.o)}</small></div><p>${esc(teks)}</p><div class="pm-pr"><strong>${p.v.length>1?'mulai ':''}${rp(v.p)}</strong><del class="pm-x">${rp(v.p0)}</del><span>Hemat ${rp(v.p0-v.p)}</span></div><dl class="pm-inf"><div><dt>Berlaku</dt><dd>${p.pm.sampai?'sampai '+tgl(p.pm.sampai):'selama persediaan ada'}</dd></div><div><dt>Pilihan</dt><dd>${p.v.map(x=>esc(x.l)).join(', ')}</dd></div></dl><div class="shr"><a class="btn p" href="#/p/${p.id}">${habis(p)?'Stok habis, lihat produk':'Beli sekarang'}</a><a class="btn o" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(wa)}">Bagikan</a></div></div></article>`}
+/* st: 'muat' sedang mengambil data, 'gagal' server tidak terjangkau */
+function vPromo(st){const L=promos().sort((a,b)=>b.pm.pct-a.pm.pct),akhir=L.map(p=>p.pm.sampai).filter(Boolean).sort()[0],ulang='<button class="btn o" data-pmr>Muat ulang</button>';
+const isi=L.length?`${st==='gagal'?`<p class="mu">Data promo terbaru belum bisa dimuat. ${ulang}</p>`:''}<div class="pm-g">${L.map(kartu).join('')}</div><section class="pm-sk"><h2>Syarat promo</h2><ul><li>Harga promo langsung terpasang di keranjang dan checkout.</li><li>Diskon berlaku untuk semua varian produk yang dipromokan, tidak termasuk ongkos kirim.</li><li>Promo berlaku selama periode promo dan persediaan masih ada.</li></ul></section>`
+:st==='muat'?'<div class="grid">'+'<div class="sk"></div>'.repeat(4)+'</div>'
+:st==='gagal'?`<div class="empty"><b>${ic('info')}</b>Promo belum bisa dimuat. Periksa koneksi internet Anda.<p>${ulang}</p></div>`
+:`<div class="empty"><b>${ic('bag')}</b>Belum ada promo saat ini.<p><a class="btn p" href="#/">Lihat semua produk</a></p></div>`;
+return back('Promo')+`<header class="pm-hero"><h1>Promo Nusa Rasa</h1><p>Potongan harga untuk cita rasa Nusantara pilihan.</p>${L.length?`<dl class="pm-sum"><div><dt>Produk promo</dt><dd>${L.length}</dd></div><div><dt>Diskon hingga</dt><dd>${L[0].pm.pct}%</dd></div>${akhir?`<div><dt>Berakhir terdekat</dt><dd>${tgl(akhir)}</dd></div>`:''}</dl>`:''}</header>`+isi}
+/* Ambil data toko terbaru; true bila berhasil. Waktu tunggu lebih panjang karena Apps Script bisa lambat. */
+async function ambil(){const was=off;await load(25000);const ok=!off;if(!ok)off=was;return ok}
+const diHalamanPromo=()=>location.hash.slice(2).split('/')[0]==='promo';
+let urut=0;
+async function segarkan(){if(!CFG.API)return;const n=++urut,ok=await ambil();if(!ok)stale=true;if(n!==urut||!diHalamanPromo())return;saveCart();app.innerHTML=vPromo(ok?'':'gagal')}
+document.addEventListener('click',ev=>{if(ev.target.closest('[data-pmr]')){app.innerHTML=vPromo('muat');segarkan()}});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&diHalamanPromo())segarkan()});
 
 /* Halaman 6: kebijakan privasi */
 function vPrivasi(){const t=DATA.toko,S=[
@@ -1636,8 +1660,9 @@ return back('Kebijakan privasi')+`<div class="pv"><div class="pm-h"><h1>Kebijaka
 
 const R0=route;
 route=function(keep){const a=location.hash.slice(2).split('/')[0];
-if((a!=='promo'&&a!=='privasi')||(stale&&CFG.API))return R0(keep);
-app.classList.remove('adm');app.innerHTML=a==='promo'?vPromo():vPrivasi();saveCart();if(!keep){scrollTo(0,0);app.focus({preventScroll:true})}};
+if(a!=='promo'&&(a!=='privasi'||(stale&&CFG.API)))return R0(keep);
+if(a==='promo')stale=false;
+app.classList.remove('adm');app.innerHTML=a==='promo'?vPromo(CFG.API?'muat':''):vPrivasi();if(a==='promo')segarkan();saveCart();if(!keep){scrollTo(0,0);app.focus({preventScroll:true})}};
 document.querySelector('footer .fl').insertAdjacentHTML('afterbegin',`<a href="#/promo">${ic('spark')}Promo</a><a href="#/privasi">${ic('lock')}Kebijakan privasi</a>`);
 document.querySelector('.mn').insertAdjacentHTML('beforeend','<a href="#/promo">Promo</a>');
 
@@ -1661,22 +1686,28 @@ new MutationObserver(hias).observe(app,{childList:true,subtree:true});
 /* ---------- ADMIN: atur promo ---------- */
 let A=null,edit=null;
 const kirim=async(action,data)=>{try{const r=await fetch(CFG.API,{method:'POST',body:JSON.stringify({action,token:sessionStorage.getItem('pl_tok'),...data})});return await r.json()}catch(e){return{ok:false,msg:'Tidak bisa terhubung ke server.'}}};
-const status=x=>!x.aktif?'Nonaktif':x.mulai&&x.mulai>A.hari?'Terjadwal':x.sampai&&x.sampai<A.hari?'Berakhir':'Aktif';
+const status=x=>!x.aktif?'Nonaktif':x.mulai&&x.mulai>A.hari?'Terjadwal':x.sampai&&x.sampai<A.hari?'Berakhir':!A.tayang?'Aktif':A.tayang.has(x.id)?'Tayang':'Belum tampil';
+/* cocokkan dengan katalog publik: promo mana yang benar-benar tampil di toko */
+const cekTayang=async()=>{A.tayang=await ambil()?new Set(promos().map(p=>p.id)):null};
 const diPromo=()=>{const h=document.querySelector('.ad-t h1');return h&&h.textContent==='Promo'?document.getElementById('tb'):null};
 function gambar(){const tb=diPromo();if(!tb)return;const e=edit||{id:'',pct:20,mulai:'',sampai:'',teks:'',aktif:true},nm=id=>(A.produk.find(p=>p.id===id)||{n:id}).n;
-tb.innerHTML=`<div class="pm-adm"><form class="ad-c" id="pmf"><h3>${edit?'Ubah promo':'Pasang promo'}</h3><label>Produk<select name="id" required ${edit?'disabled':''}><option value="">Pilih produk</option>${A.produk.map(p=>`<option value="${p.id}" ${p.id===e.id?'selected':''}>${esc(p.n)}</option>`).join('')}</select></label><label>Diskon (%)<input name="pct" type="number" min="1" max="90" value="${e.pct}" required></label><label>Mulai (kosong = sekarang)<input name="mulai" type="date" value="${e.mulai}"></label><label>Selesai (kosong = tanpa batas)<input name="sampai" type="date" value="${e.sampai}"></label><label>Teks postingan promo<textarea name="teks" rows="3" maxlength="200">${esc(e.teks)}</textarea></label><label class="tg"><span><input type="checkbox" name="aktif" style="width:auto" ${e.aktif?'checked':''}> Tampilkan di toko</span></label><p id="pmv" class="ad-sr"></p><button class="btn">Simpan promo</button> ${edit?'<button type="button" class="btn o" data-pmx>Batal</button>':''}</form>
-<div class="ad-c"><h3>Daftar promo</h3>${A.list.map(x=>`<div class="ad-qo"><div><b>${esc(nm(x.id))}</b> · ${x.pct}%<small class="mu">${status(x)} · ${tgl(x.mulai)||'sekarang'} sampai ${tgl(x.sampai)||'seterusnya'}</small></div><div class="ad-qa"><button class="btn o" data-pme="${x.id}">Ubah</button><button class="btn r" data-pmh="${x.id}">Hapus</button></div></div>`).join('')||'<p class="mu">Belum ada promo.</p>'}</div></div>`;lihat()}
-function lihat(){const f=document.getElementById('pmf');if(!f)return;const p=A.produk.find(x=>x.id===f.elements.id.value),n=Number(f.elements.pct.value);
+tb.innerHTML=`<div class="pm-adm"><form class="ad-c" id="pmf"><h3>${edit?'Ubah promo':'Pasang promo'}</h3><fieldset><legend>Produk dan diskon</legend><div class="pm-2"><label>Produk<select name="produk" required ${edit?'disabled':''}><option value="">Pilih produk</option>${A.produk.map(p=>`<option value="${p.id}" ${p.id===e.id?'selected':''}>${esc(p.n)}</option>`).join('')}</select></label><label>Diskon (%)<input name="pct" type="number" min="1" max="90" value="${e.pct}" required></label></div><p id="pmv" aria-live="polite"></p></fieldset><fieldset><legend>Periode</legend><div class="pm-2"><label>Mulai (kosong = sekarang)<input name="mulai" type="date" value="${e.mulai}"></label><label>Selesai (kosong = tanpa batas)<input name="sampai" type="date" value="${e.sampai}"></label></div></fieldset><fieldset><legend>Tampilan di halaman Promo</legend><label>Teks promo<textarea name="teks" rows="3" maxlength="200" placeholder="Kosongkan untuk memakai teks otomatis">${esc(e.teks)}</textarea></label><label class="tg"><span><input type="checkbox" name="aktif" ${e.aktif?'checked':''}> Tampilkan di toko</span></label></fieldset><button class="btn">Simpan promo</button> ${edit?'<button type="button" class="btn o" data-pmx>Batal</button>':''}</form>
+<div class="ad-c"><h3>Daftar promo</h3>${A.list.map(x=>{const st=status(x);return`<div class="ad-qo"><div><b>${esc(nm(x.id))}</b> <span class="bd ${st==='Tayang'||st==='Aktif'?'on':st==='Terjadwal'?'warn':'off'}">${st}</span><small class="mu">Diskon ${x.pct}%, ${tgl(x.mulai)||'sekarang'} sampai ${tgl(x.sampai)||'seterusnya'}</small>${st==='Belum tampil'?'<small class="mu">Cek produk: harus aktif dan punya varian.</small>':''}</div><div class="ad-qa"><button class="btn o" data-pme="${x.id}">Ubah</button><button class="btn r" data-pmh="${x.id}">Hapus</button></div></div>`}).join('')||'<p class="mu">Belum ada promo. Isi formulir untuk memasang promo pertama.</p>'}<p><a class="btn o" href="#/promo">Lihat halaman Promo</a></p></div></div>`;lihat()}
+function lihat(){const f=document.getElementById('pmf');if(!f)return;const p=A.produk.find(x=>x.id===f.elements.produk.value),n=Number(f.elements.pct.value);
 document.getElementById('pmv').innerHTML=p&&n>=1&&n<=90?p.v.map(v=>`${esc(v.l)}: <del class="pm-x">${rp(v.p)}</del><b>${rp(Math.round(v.p*(100-n)/100))}</b>`).join('<br>'):'Pilih produk untuk melihat harga setelah diskon.'}
-async function simpan(list){const r=await kirim('save_promo',{list});if(!r.ok)return toast(esc(r.msg||'Gagal menyimpan.'));A.list=list;edit=null;stale=true;gambar();toast('Promo tersimpan ✓')}
+async function simpan(list,id){const btn=document.querySelector('#pmf button:not([type=button])');if(btn){btn.disabled=true;btn.textContent='Menyimpan…'}
+const r=await kirim('save_promo',{list});if(!r.ok){if(btn){btn.disabled=false;btn.textContent='Simpan promo'}return toast(esc(r.msg||'Gagal menyimpan.'))}
+A.list=list;edit=null;await cekTayang();stale=true;gambar();
+const x=list.find(y=>y.id===id);if(!x)return toast('Promo dihapus ✓');const st=status(x);
+toast({Tayang:'Promo tersimpan dan sudah tampil di halaman Promo ✓',Aktif:'Promo tersimpan ✓',Terjadwal:'Tersimpan. Promo tampil mulai '+tgl(x.mulai),Nonaktif:'Tersimpan, tetapi tidak tampil karena "Tampilkan di toko" tidak dicentang.',Berakhir:'Tersimpan, tetapi tanggal selesainya sudah lewat.','Belum tampil':'Tersimpan, tetapi belum tampil. Pastikan produk aktif dan punya varian.'}[st])}
 document.addEventListener('click',async ev=>{const b=ev.target.closest('button');if(!b)return;
 if(b.hasAttribute('data-promo')){document.querySelector('.ad-n [data-t=toko]').click();hias();document.querySelectorAll('.ad-n button').forEach(x=>x.classList.toggle('on',x.hasAttribute('data-promo')));document.querySelector('.ad-t h1').textContent='Promo';document.getElementById('tb').innerHTML='<p class="mu">Memuat promo…</p>';
- const r=await kirim('promo_list');if(!r.ok||!r.list)return toast(esc(r.msg||'Gagal memuat. Pastikan Apps Script sudah diterapkan versi baru.'));A=r;edit=null;gambar()}
+ const r=await kirim('promo_list');if(!r.ok||!r.list)return toast(esc(r.msg||'Gagal memuat. Pastikan Apps Script sudah diterapkan versi baru.'));A=r;edit=null;await cekTayang();gambar()}
 else if(b.dataset.pme){edit=A.list.find(x=>x.id===b.dataset.pme);gambar();scrollTo(0,0)}
 else if(b.hasAttribute('data-pmx')){edit=null;gambar()}
 else if(b.dataset.pmh){if(await ask({t:'Hapus promo?',m:'Harga produk kembali normal.',danger:1,ok:'Ya, hapus'}))simpan(A.list.filter(x=>x.id!==b.dataset.pmh))}});
 document.addEventListener('input',ev=>{if(ev.target.closest('#pmf'))lihat()});
-document.addEventListener('submit',ev=>{if(ev.target.id!=='pmf')return;ev.preventDefault();const e=ev.target.elements,x={id:edit?edit.id:e.id.value,pct:Number(e.pct.value),mulai:e.mulai.value,sampai:e.sampai.value,teks:e.teks.value.trim(),aktif:e.aktif.checked};simpan([...A.list.filter(y=>y.id!==x.id),x])});
+document.addEventListener('submit',ev=>{if(ev.target.getAttribute('id')!=='pmf')return;ev.preventDefault();const e=ev.target.elements,x={id:edit?edit.id:e.produk.value,pct:Number(e.pct.value),mulai:e.mulai.value,sampai:e.sampai.value,teks:e.teks.value.trim(),aktif:e.aktif.checked};simpan([...A.list.filter(y=>y.id!==x.id),x],x.id)});
 if(!CFG.API)route(true);
 })();
 </script>
